@@ -6,6 +6,20 @@
         <description>Updates for Roundhand</description>
         <language>en</language>
         <item>
+            <title>0.7.1</title>
+            <pubDate>Sun, 06 Dec 2026 22:15:57 +0530</pubDate>
+            <link>https://github.com/avisangle/roundhand-releases</link>
+            <sparkle:version>1239</sparkle:version>
+            <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Holding the dictation key (Fn by default) and pressing another key, such as Fn+Delete, now drops the dictation instead of inserting it.
+
+Requires an Apple Silicon Mac and macOS 14 or later.
+]]></description>
+            <enclosure url="https://github.com/avisangle/roundhand-releases/releases/download/v0.7.1/Roundhand-0.7.1.dmg" length="16291185" type="application/octet-stream" sparkle:edSignature="sUvnUTSTUp6B/o7x9NHc6RriEiC2DSGwFmcqxi8tJeSGF6d7zmxON7qn8Dd/n3zD2Vx5gyxppk0GmtlASy9gBw=="/>
+        </item>
+        <item>
             <title>0.7.0</title>
             <pubDate>Sun, 22 Nov 2026 13:53:28 +0530</pubDate>
             <link>https://github.com/avisangle/roundhand-releases</link>
@@ -45,23 +59,6 @@ Requires an Apple Silicon Mac and macOS 14 or later.
 Requires an Apple Silicon Mac and macOS 14 or later.
 ]]></description>
             <enclosure url="https://github.com/avisangle/roundhand-releases/releases/download/v0.6.0/Roundhand-0.6.0.dmg" length="16309189" type="application/octet-stream" sparkle:edSignature="/7vUAUJ3gQqjD5aTTaVKf9Tjg3MMzOZheu34vMpfED/LJtONExKPwbAVIe5wzasvDH+4wxU6hG/GiH/h5oquBg=="/>
-        </item>
-        <item>
-            <title>0.5.0</title>
-            <pubDate>Wed, 14 Oct 2026 10:07:38 +0530</pubDate>
-            <link>https://github.com/avisangle/roundhand-releases</link>
-            <sparkle:version>950</sparkle:version>
-            <sparkle:shortVersionString>0.5.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- The free trial of cloud cleanup now lasts 30 days instead of 15.
-- "This is me" now learns your voice from any meeting note, not only the one just processed.
-- A meeting with no speech no longer asks for a summary: it says no speech was found instead.
-- Import an audio or video recording into the Notetaker to get a transcript, speakers and a summary. The audio is decoded and transcribed on your Mac; only the transcript text is sent, for the summary.
-
-Requires an Apple Silicon Mac and macOS 14 or later.
-]]></description>
-            <enclosure url="https://github.com/avisangle/roundhand-releases/releases/download/v0.5.0/Roundhand-0.5.0.dmg" length="16056639" type="application/octet-stream" sparkle:edSignature="zaI46Xlk7VoQ9C+j0KrcXTUxxmz0rQZcps2U2oq2UiwNQyDUYpb6xSylfRboXv/aoO8w4qN2htaF3WbvOvOHAg=="/>
         </item>
     </channel>
 </rss>
