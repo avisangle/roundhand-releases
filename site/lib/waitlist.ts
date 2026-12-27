@@ -2,8 +2,9 @@ import "server-only";
 
 export type WaitlistResult = { ok: true } | { ok: false; error: string };
 
-// Rejects characters that would need quoting in an address, plus "=".
-const EMAIL = /^[^\s@"(),:;<>[\]\\=]+@[^\s@"(),:;<>[\]\\=]+\.[^\s@"(),:;<>[\]\\=]{2,}$/;
+// Starts with a letter, digit or "_" and allows only common address characters, so a
+// spreadsheet that receives the signup can't read it as a formula.
+const EMAIL = /^[\p{L}\p{N}_][\p{L}\p{M}\p{N}._%+'-]*@(?:[\p{L}\p{M}\p{N}-]+\.)+[\p{L}\p{M}\p{N}-]{2,}$/u;
 
 // Shared by the Server Action (the form on the page) and the /api/waitlist route
 // (for anything outside React, e.g. a future Windows installer page).
@@ -16,7 +17,7 @@ export async function addToWaitlist(rawEmail: unknown, honeypot?: unknown): Prom
   if (typeof honeypot === "string" && honeypot.length > 0) return { ok: true };
 
   const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
-  // Length first: the pattern is slow on very long input.
+  // Length first: cheap, and keeps long input away from the pattern.
   if (email.length > 254 || !EMAIL.test(email)) {
     return { ok: false, error: "Enter a full email address, like name@example.com." };
   }
