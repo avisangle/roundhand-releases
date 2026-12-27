@@ -2,7 +2,8 @@ import "server-only";
 
 export type WaitlistResult = { ok: true } | { ok: false; error: string };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Rejects characters that would need quoting in an address, plus "=".
+const EMAIL = /^[^\s@"(),:;<>[\]\\=]+@[^\s@"(),:;<>[\]\\=]+\.[^\s@"(),:;<>[\]\\=]{2,}$/;
 
 // Shared by the Server Action (the form on the page) and the /api/waitlist route
 // (for anything outside React, e.g. a future Windows installer page).
@@ -15,7 +16,8 @@ export async function addToWaitlist(rawEmail: unknown, honeypot?: unknown): Prom
   if (typeof honeypot === "string" && honeypot.length > 0) return { ok: true };
 
   const email = typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : "";
-  if (!EMAIL.test(email) || email.length > 254) {
+  // Length first: the pattern is slow on very long input.
+  if (email.length > 254 || !EMAIL.test(email)) {
     return { ok: false, error: "Enter a full email address, like name@example.com." };
   }
 
